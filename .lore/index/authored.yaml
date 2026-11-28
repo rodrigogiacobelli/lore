@@ -272,13 +272,16 @@ entries:
       tool install`, `pipx`), how to set up a development environment, build a
       distributable and verify the install. The git workflow: the three-tier
       main / develop / feature branching model, commit conventions, which
-      merges belong to an AI and which to a human, the release process and the
+      merges belong to an AI and which to a human, and the release process the
+      `/merge-pr` skill runs — a pull request squash-merged into develop, a
+      release commit with the version bump and changelog cut, main
+      fast-forwarded and tagged, a GitHub release, a PyPI upload — plus the
       hotfix procedure. And the PyPI release runbook: the pre-flight checklist
-      including the legacy-hash refresh, version bump, changelog finalisation,
-      git tag, build, upload and post-publish verification — with the warning
-      that tagging alone does not publish. The package is
+      including the legacy-hash refresh and the block and seed-gate lints,
+      build, upload with a token and post-publish verification — with the
+      warning that a tag alone does not publish. The package is
       `lore-agent-task-manager`; the old `lore-taskman` name is retired.
-    authored_against: "43d14e8b7efec757d6352a81130fee2fc7acdfae0072df1e88eaae8f168b4933"
+    authored_against: "4ec770caeb730874f98858bf50edb237bcdeedacffd787b59de263dad69c5abb"
 
   conceptual-entities-watcher:
     slug: watchers
