@@ -2,7 +2,7 @@
 id: sq-read-notes
 feature: quests
 ---
-Note the phases and their order; the mission ids, titles, types (`agent`, `constable`, `human`) and depends-on edges from
-the design table; and, if the user asked for a trimmed run, which missions to include and which to skip. You do not need to
-read every mission body to plan the quest: the design table carries the workflow, and the worker receives its mission body
-automatically through `-D`.
+Note the `## Execution` section (solo or orchestration), the `## Delegation` section if any, the phases and their order,
+the mission ids, titles, types and depends-on edges from the design table and, for a trimmed run, which missions to
+include. You do not need every mission body to plan the quest: the table carries the workflow, and each body arrives
+through `-D`.

@@ -9,5 +9,5 @@ commands: [list]
 lore list
 ```
 
-Use the project's canonical keywords in titles and descriptions instead of synonyms, so every downstream worker reads the
+Use the project's canonical keywords in titles and descriptions instead of synonyms, so every downstream reader sees the
 same word for the same thing.

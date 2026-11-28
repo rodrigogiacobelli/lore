@@ -21,7 +21,7 @@ The output is a **verdict**: a blame file that names the culprit link, the failu
 ## Vocabulary
 
 - **Requirement (R)** — the precise thing that is missing or wrong. State it as one verifiable sentence: "The export endpoint enforces no rate limit" — not "rate limiting is off."
-- **Link** — one doctrine mission, executed by one worker (or constable / human) in one Lore mission, producing one or more outputs.
+- **Link** — one doctrine mission, executed by the runner itself, a subagent, a constable chore or a human in one Lore mission, producing one or more outputs.
 - **Custody** — a link *holds* R when R is present in what it consumed (inbound) and obligated to be present in what it produced (outbound).
 - **Origin** — the link where R *first should have existed*. Everything upstream of the origin is irrelevant to the inquest.
 

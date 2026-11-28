@@ -4,7 +4,7 @@ feature: doctrines
 route: cli
 commands: [doctrine new, doctrine edit, doctrine delete]
 ---
-### 4. Write the doctrine
+### 5. Write the doctrine
 
 ```
 lore doctrine new <name> -d <design-file> -m <mission-1> <mission-2> <mission-3>

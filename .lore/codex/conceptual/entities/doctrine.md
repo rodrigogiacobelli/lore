@@ -1,8 +1,8 @@
 ---
 id: conceptual-entities-doctrine
 title: Doctrine
-summary: What a Doctrine is — a directory holding a design document the orchestrator reads and one mission file of prose per worker. Doctrines are passive; Lore parses no workflow structure out of them. Covers discovery, group derivation, the validation rules, and the .deleted directory rename.
-related: ["conceptual-entities-quest", "conceptual-entities-mission", "conceptual-entities-glossary", "ref-lore_doctrine-module", "conceptual-relationships-doctrine--mission", "conceptual-relationships-doctrine--quest"]
+summary: What a Doctrine is — a directory holding a design document the agent running it reads and one mission file of prose per mission, and the two execution styles (solo and orchestration) a design declares. Doctrines are passive; Lore parses no workflow structure out of them. Covers discovery, group derivation, the validation rules, and the .deleted directory rename.
+related: ["conceptual-entities-quest", "conceptual-entities-mission", "conceptual-entities-glossary", "ref-lore_doctrine-module", "conceptual-relationships-doctrine--mission", "conceptual-relationships-doctrine--quest", "decisions-043-execution-style-belongs-to-the-doctrine"]
 binds:
 - src/lore/doctrine.py
 ---
@@ -15,12 +15,25 @@ Lore parses no workflow structure out of a Doctrine. It reads the design documen
 
 The design document describes:
 
+- How the doctrine is executed, in an `## Execution` section — solo or orchestration
 - Which missions the workflow involves, and their suggested order and dependencies
-- Which type each mission is — `agent`, `constable` or `human`
+- Which type each mission is — `agent`, `subagent`, `constable` or `human`
 - What each mission reads and what it produces
+- When the runner may hand part of its work to a subagent, in a `## Delegation` section
 - References to Artifact (lore codex show conceptual-entities-artifact) IDs the workflow uses
 
-A mission file is one worker's whole brief: the role it adopts, how it works, its hard rules, its inputs, its steps, its done criteria, and what it hands on. It is the single authoritative copy of every reusable instruction the workflow needs. A Lore Mission reaches one through the reference `<doctrine-id>/<mission-id>` stored in `missions.doctrine_mission` (lore codex show conceptual-relationships-doctrine--mission).
+## Execution Styles
+
+A doctrine is written for one of two styles, and the design's `## Execution` section names it (lore codex show decisions-043-execution-style-belongs-to-the-doctrine):
+
+| Style | Who does the work | Work missions are typed | Suits |
+|---|---|---|---|
+| Solo | The agent running the doctrine, mission by mission, calling a subagent only for a `subagent` mission or where `## Delegation` allows | `agent` | A capable model that can hold the whole job |
+| Orchestration | A subagent per mission, briefed and checked by the runner, which keeps the `constable` chores | `subagent` | Smaller models that do best on one narrow task |
+
+The style belongs to the doctrine, not to the project; Lore ships `quick-feature-implementation` and `tdd-implementation` in both. A `## Delegation` rule names a condition the runner judges — a verbose run kept out of its context, an independent check of its own output, advice from a more capable model on a decision costly to reverse — and what the subagent hands back. A mission file may carry its own `## Delegation` section for rules that apply to it alone. A design with no `## Execution` section is read as orchestration, its `agent` missions as `subagent`.
+
+A mission file is the whole brief for whoever does the mission: the role it adopts, how it works, its hard rules, its inputs, its steps, its done criteria, and what it hands on. It is the single authoritative copy of every reusable instruction the workflow needs. A Lore Mission reaches one through the reference `<doctrine-id>/<mission-id>` stored in `missions.doctrine_mission` (lore codex show conceptual-relationships-doctrine--mission).
 
 Doctrines are stored in the project's `.lore/doctrines/` directory tree. For module internals see ref-lore_doctrine-module (lore codex show ref-lore_doctrine-module). For CLI commands see ref-lore_cli-commands (lore codex show ref-lore_cli-commands).
 
@@ -91,6 +104,10 @@ summary: Standard development workflow.
 ---
 
 # My Workflow
+
+## Execution
+
+Solo. You, the agent running this doctrine, do every `agent` mission yourself, in table order.
 
 ## Doctrine
 

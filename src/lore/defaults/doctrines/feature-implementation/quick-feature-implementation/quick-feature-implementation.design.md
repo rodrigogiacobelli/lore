@@ -6,18 +6,22 @@ summary: Streamlined spec-driven pipeline from raw user input to implementation-
 
 # Quick Feature Implementation
 
+## Execution
+
+Orchestration. You, the agent running this doctrine, are the orchestrator: hand every `subagent` mission to a subagent with its brief, do `constable` missions inline, and stop at `human` missions until the user answers. Do not do a `subagent` mission's work yourself; check each result against the acceptance criteria before passing it on. A solo version of this workflow ships as `quick-feature-implementation-solo`.
+
 ## Doctrine
 
 | Phase | Mission | Type | Depends On | Input | Output |
 |-------|---------|------|------------|-------|--------|
-| 0 | scout | agent | — | Feature request | Business map + technical map |
-| 1 | prd | agent | scout | Feature request, both maps | Final PRD |
+| 0 | scout | subagent | — | Feature request | Business map + technical map |
+| 1 | prd | subagent | scout | Feature request, both maps | Final PRD |
 | 1 | prd-gate | human | prd | Final PRD | PRD + pre-architecture notes |
-| 2 | tech-spec | agent | prd-gate | PRD, technical map | Final Tech Spec |
+| 2 | tech-spec | subagent | prd-gate | PRD, technical map | Final Tech Spec |
 | 2 | tech-spec-gate | human | tech-spec | Final Tech Spec | Annotated Tech Spec |
-| 3 | ba-stories | agent | tech-spec-gate | PRD, Tech Spec, business map | Finalized user stories + index |
-| 3 | codex-apply | agent | tech-spec-gate | PRD, Tech Spec, context maps | Updated codex documents |
-| 3 | tech-notes | agent | ba-stories, codex-apply | User stories, Tech Spec, updated codex | Stories with tech notes + stubs |
+| 3 | ba-stories | subagent | tech-spec-gate | PRD, Tech Spec, business map | Finalized user stories + index |
+| 3 | codex-apply | subagent | tech-spec-gate | PRD, Tech Spec, context maps | Updated codex documents |
+| 3 | tech-notes | subagent | ba-stories, codex-apply | User stories, Tech Spec, updated codex | Stories with tech notes + stubs |
 | 4 | commit | constable | tech-notes | — | — |
 
 ## Missions

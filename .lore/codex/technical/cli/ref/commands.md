@@ -136,7 +136,7 @@ Click usage error, exit 2. Cannot edit an entity to its current state — every 
 
 ### Mission `--type` / `-T` is free-form
 
-Any string accepted. No CHECK constraint, no enum. Common values are `agent`, `constable`, `human` but custom values are valid. Omitting `-T` on `lore new mission` stores `null`; on `lore edit` leaves the existing value unchanged. Mission `null`-vs-string handling is uniform across the four output sites (text show, text list, JSON show, oracle).
+Any string accepted. No CHECK constraint, no enum. Common values are `agent`, `subagent`, `constable`, `human` but custom values are valid. Omitting `-T` on `lore new mission` stores `null`; on `lore edit` leaves the existing value unchanged. Mission `null`-vs-string handling is uniform across the four output sites (text show, text list, JSON show, oracle).
 
 ### Doctrine / watcher / artifact name validation
 

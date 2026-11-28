@@ -66,7 +66,7 @@ A feature that needs the Lore CLI is a plain yes or no. A project that picked `h
 
 ## The Doctrine-Quest Link
 
-Doctrines are always on, so Quests is always legal and the link is **derived** whenever Quests is on: the `/start-quest` skill, the instruction text that starts a quest from a doctrine with `-D`, and the orchestrator reading a doctrine. It is never a question. Without Quests, nothing teaches the quest commands or `-D`; the core `/run-doctrine` skill, installed with Doctrines, runs the doctrine itself: it plans the missions from the design table, asks before dispatching, briefs a worker for each `agent` mission, does `constable` missions inline, stops for `human` missions and keeps a visible checklist, with no quest or mission command.
+Doctrines are always on, so Quests is always legal and the link is **derived** whenever Quests is on: the `/start-quest` skill, the instruction text that starts a quest from a doctrine with `-D`, and the orchestrator reading a doctrine. It is never a question. Without Quests, nothing teaches the quest commands or `-D`; the core `/run-doctrine` skill, installed with Doctrines, runs the doctrine itself: it plans the missions from the design table, asks before starting, does each `agent` mission itself, briefs a subagent for each `subagent` mission, does `constable` missions inline, stops for `human` missions, delegates only where the design's `## Delegation` rules allow and keeps a visible checklist, with no quest or mission command. Whether a run is solo or orchestration is the doctrine's own `## Execution` section, never an init answer (lore codex show decisions-043-execution-style-belongs-to-the-doctrine).
 
 ## The Questions
 
@@ -144,7 +144,7 @@ Every instruction text and every skill file is assembled from tagged blocks, and
 | Guarantee | Bound |
 |---|---|
 | Instruction text | At most 100 lines for every combination of answers |
-| A skill file | At most 100 lines, except `store-memory` (150 and its three references), `update-index` (120), `sync-codex-guide` (110) and `update-doctrine` (110) |
+| A skill file | At most 100 lines, except `store-memory` (150 and its three references), `update-index` (120), `sync-codex-guide` (110) and `update-doctrine` (125) |
 | A command whose feature is off | Appears in no instruction text, skill or getting-started page |
 | `lore health` | Granted to every profile |
 | A skill with no surviving block | Is not installed and is mentioned nowhere |

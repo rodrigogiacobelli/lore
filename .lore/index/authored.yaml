@@ -22,10 +22,9 @@ entries:
       what ships: the skills catalogue, the tagged instruction blocks and their
       line caps, the `agents.yaml` registry, the rendered agent instruction files,
       and retired seed trees. Three more sit here on links, not subject: the
-      `lore.api` guide and reference and the SQLite concurrency strategy; so do
-      the `--help`-as-teaching-interface contract and the free-form `mission_type`
-      field.
-    authored_against: "726a2a80d0df473c5639ae31f62392a9424e9155b791ffdeb4665c5be3a72eda"
+      `lore.api` guide and reference and the SQLite concurrency strategy; so does
+      the `--help`-as-teaching-interface contract.
+    authored_against: "38796d29050c4ac434c091b8346dbf970b8305daebc721744687338ee338ccbb"
 
   tech-arch-source-layout:
     slug: source-layout
@@ -64,7 +63,7 @@ entries:
       map` and `lore codex chaos` graph traversal, `lore stats` aggregate
       counts, and the decision fixing the two graph nouns (a node is one
       document, a cluster is a set of them).
-    authored_against: "ad984fa3df87361c4f10c180a86b45ae63bebbeb6cc70d70ed3f29c756da495e"
+    authored_against: "7f4df75c78b3f91a77b26f2fcb6b31c12846a1fb0cfde7e0019e73bcb268b927"
 
   conceptual-workflows-nested-projects:
     slug: nested-projects
@@ -144,19 +143,19 @@ entries:
     name: "Doctrines — reusable workflow templates, as prose"
     summary: >-
       What a Doctrine is and how Lore handles one: a directory under
-      `.lore/doctrines/` holding a design document the orchestrator reads plus
-      one mission file of prose per worker. Lore parses no workflow structure
-      out of it — step order, step type, phases and dependencies are the
-      orchestrator's to decide from the prose, and every body is an opaque
-      string. Covers recursive discovery and group derivation, the skip rule
-      that hides soft-deleted and staging directories, the ten-rule validation
-      order, the staged write (the whole directory is built in a dot-prefixed
-      temp directory and moved into place with one `os.replace`, so no partial
-      doctrine is ever left on disk), the `.deleted` rename, and the
-      `src/lore/doctrine.py` internals. Also how a doctrine relates to a quest
-      and to an artifact, and why the Knight entity was removed — a doctrine
-      mission file is now the only home for a reusable instruction.
-    authored_against: "b781354adefa15a32849ea1bd0cf4e8eaf23ef7acda6c1db8108cd50cb64998f"
+      `.lore/doctrines/` holding a design document the agent running it reads
+      plus one mission file of prose per mission. A design declares its
+      execution style, solo or orchestration, and the runner reads that, the
+      order, the types and the dependencies out of the prose; Lore parses none
+      of it. Covers recursive discovery and group derivation, the skip rule that
+      hides soft-deleted and staging directories, the validation order, the
+      staged write (the whole directory is built in a dot-prefixed temp
+      directory and moved into place with one `os.replace`), the `.deleted`
+      rename, and the `src/lore/doctrine.py` internals. Also how a doctrine
+      relates to a quest and to an artifact, and why the Knight entity was
+      removed — a doctrine mission file is now the only home for a reusable
+      instruction.
+    authored_against: "86f9492080949938d8697a081d100f79903ee23878b7d2a3457a29b82c523c2c"
 
   conceptual-entities-mission:
     slug: mission-lifecycle
@@ -174,7 +173,7 @@ entries:
       transition triggers, and the edge cases — orphaned missions, soft-delete,
       an id that is already closed. Start here for how an agent picks up work
       and finishes it.
-    authored_against: "eca0635fbbbfdb7a9c4fe17de2de2f86938022e78c828d220ddeea2900de7dab"
+    authored_against: "3dee23b259b3a60f47f55c1d64f6dd60bf56b39a47f84ebe277add749c979008"
 
   conceptual-workflows-error-handling:
     slug: cli-errors
@@ -244,7 +243,7 @@ entries:
       reference — it prints the stored reference, omits the instructions
       section, exits 0, and leaves the reporting to `lore health --scope
       doctrines`.
-    authored_against: "936a2ba6dc5d8e882b2727d74d2ed36060846ea01e910bfc515d4cf6e266024a"
+    authored_against: "6ce646a3f4455698c06fc20927c5f662b6f97fb83ca603e72815d4279362241f"
 
   decisions-009-mission-self-containment:
     slug: handoffs-and-board
@@ -329,3 +328,21 @@ entries:
       40-character slug portion and `make_entity_slug()` for the combined
       `{id}-{slug}` result. Three documents, all about this one command.
     authored_against: "9ecb016c142a1ee404ef6f09b1929dc1332bef484ec59b414eaa917c2997d05b"
+
+  conceptual-workflows-mission-type:
+    slug: mission-types
+    name: "Mission types — who does each mission, and solo versus orchestration"
+    summary: >-
+      The free-form `mission_type` field and the vocabulary Lore ships for it:
+      `agent` (the agent running the doctrine does the mission itself),
+      `subagent` (handed to a subagent with a brief), `constable` (an
+      orchestration chore done inline) and `human` (left for the user). Covers
+      how the type is set with `-T`, shown in `lore missions`, `lore ready`,
+      `lore show` and oracle reports, and why Lore stores it without validating
+      or interpreting it. Also the decision that a doctrine declares its own
+      execution style — a solo doctrine or an orchestration doctrine — in an
+      `## Execution` section, with `## Delegation` rules for when the runner may
+      call a subagent (verbose runs, independent review, advice from a more
+      capable model), and the legacy reading of `agent` as `subagent` in a
+      design with no execution section.
+    authored_against: "8095d8fbf7aa12c41a2ba503ba46aabd58651227acb45e0515929c88304aef74"

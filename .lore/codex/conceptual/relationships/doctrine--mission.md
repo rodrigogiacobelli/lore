@@ -23,7 +23,7 @@ The reference is a string, not a foreign key. Lore stores it verbatim, never int
 
 ### Doctrine mission file (blueprint, passive)
 
-One `missions/<mission-id>.md` file in a doctrine directory. Its body is the worker's whole brief: the role it adopts, how it works, its hard rules, its inputs, its steps, its done criteria, and what it hands on. Its id is its filename stem. It has no lifecycle of its own; it is part of the doctrine directory.
+One `missions/<mission-id>.md` file in a doctrine directory. Its body is the whole brief for whoever does the mission — the runner itself or a subagent: the role it adopts, how it works, its hard rules, its inputs, its steps, its done criteria, and what it hands on. Its id is its filename stem. It has no lifecycle of its own; it is part of the doctrine directory.
 
 ### Created Mission (independent after creation)
 
@@ -44,7 +44,7 @@ The Lore Mission an orchestrator creates. Its description carries what is specif
 |---------------------|---------------------|-------|
 | Mission id | `mission.doctrine_mission` | Stored as `<doctrine-id>/<mission-id>` via `-D` |
 | Mission id | Mission title context | Informs the title; not copied as-is |
-| Type | `mission.mission_type` | Copied directly (`agent`, `constable`, `human`) |
+| Type | `mission.mission_type` | Copied directly (`agent`, `subagent`, `constable`, `human`); a design with no `## Execution` section has its `agent` rows created as `subagent` |
 | Phase | `mission.priority` | The phase number becomes the priority |
 | Depends On | Mission dependencies | Mission ids are resolved to Lore Mission IDs after creation |
 | Input / Output | Mission description | The orchestrator writes the run-specific description |

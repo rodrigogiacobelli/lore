@@ -207,6 +207,7 @@ skills:
     - ud-vocab-harness
     - ud-artifacts
     - ud-artifacts-harness
+    - ud-style
     - ud-design
     - ud-design-cli
     - ud-design-path
@@ -391,7 +392,7 @@ oversize:
   store-memory/references/source.md: 135
   update-index/SKILL.md: 120
   sync-codex-guide/SKILL.md: 110
-  update-doctrine/SKILL.md: 110
+  update-doctrine/SKILL.md: 125
 retired:
   new-doctrine:
     into: update-doctrine

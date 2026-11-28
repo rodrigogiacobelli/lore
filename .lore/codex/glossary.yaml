@@ -4,9 +4,31 @@
 items:
   - keyword: Constable
     definition: >-
-      Mission type for orchestrator-handled chores — commits, releases,
-      housekeeping. The orchestrator handles a constable Mission inline
-      instead of dispatching a worker.
+      Mission type for orchestration chores — commits, releases,
+      housekeeping. The agent running the doctrine handles a constable
+      Mission inline instead of handing it to a subagent.
     aliases:
       - constable mission
       - chore mission
+  - keyword: Solo doctrine
+    definition: >-
+      A doctrine whose `## Execution` section has the agent running it do the
+      work missions (typed `agent`) itself, calling a subagent only for a
+      `subagent` mission or where its `## Delegation` rules allow. See
+      decisions-043-execution-style-belongs-to-the-doctrine.
+    aliases:
+      - solo
+      - solo execution
+    do_not_use:
+      - solo mode
+  - keyword: Orchestration doctrine
+    definition: >-
+      A doctrine whose `## Execution` section has the agent running it
+      dispatch each work mission (typed `subagent`) to a subagent with its
+      brief, keeping only the constable chores and the checks between
+      missions. A design with no `## Execution` section is read as one.
+    aliases:
+      - orchestration
+      - orchestration execution
+    do_not_use:
+      - orchestrator mode

@@ -40,7 +40,7 @@ Scenario name = `<route>.<m-SIG|m-off>.<q|noq>.<w|now>@<agents>` (S search, I in
 3. **skills** per agent skills dir == the installed set (table below), no leftover, frontmatter name == dir.
 4. **instruction file** per agent: exists, `lore` markers, block <= 100 lines, mentions `lore health`.
 5. **commands**: every `lore ...` phrase in instruction block, LORE-AGENT/GETTING-STARTED (if present), every skill + references, must be granted (table below); harness route: no codex/rite/glossary/doctrine/artifact/watcher show|list|new|edit|delete; `-D` only with quests; `start-quest` only with quests; `run-doctrine` is always installed (doctrines are core) and must carry none of `lore new|needs|list|show|ready|board`, ` -D `, `q-xxxx` (oracle `skill_text`).
-6. **sizes**: skills <= 100 except store-memory 150, update-index 120, sync-codex-guide 110, update-doctrine 110.
+6. **sizes**: skills <= 100 except store-memory 150, update-index 120, sync-codex-guide 110, update-doctrine 125.
 7. **references**: only store-memory has `references/` (codex-doc.md, rite.md, source.md); no link to a missing reference.
 8. **extras**: no `{{ }} << >>`; no mention of an uninstalled skill; every mentioned `.lore/...` path exists (illustrative sub-paths under user roots are WARN); off-feature words (codex/rite/glossary; watcher; quest) absent from the instruction text (FAIL) and skills (WARN).
 9. **config.toml** holds the answers as `init-route`, `init-memory`, `init-memory-search|index|graph` (memory on), `init-quests`, `init-watchers`.

@@ -33,7 +33,7 @@ If any answer is NO, the term does NOT go in the glossary. The "Where to put it 
 
 | Keyword | Why it qualifies |
 |---|---|
-| **Constable** | Project-invented label for a Mission type the orchestrator handles inline. Not an entity (Constable has no entry under `conceptual/entities/`), not a generic IT term, not a workflow. The canonical glossary example. |
+| **Constable** | Project-invented label for a Mission type the agent running a doctrine handles inline. Not an entity (Constable has no entry under `conceptual/entities/`), not a generic IT term, not a workflow. The canonical glossary example. |
 
 ### Does NOT go in the glossary
 

@@ -10,4 +10,4 @@ From the design doc or the user's description, identify all missions and their o
 are needed (existing or new), and any human gates, constable missions or parallel tracks.
 
 Align on the project's vocabulary before you name missions and write their bodies: a doctrine that invents a synonym for a
-term the project already has costs every downstream worker a translation.
+term the project already has costs every downstream reader a translation.

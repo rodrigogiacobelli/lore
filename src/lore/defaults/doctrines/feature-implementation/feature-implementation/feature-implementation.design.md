@@ -6,30 +6,34 @@ summary: E2E spec-driven pipeline from raw user input to implementation-ready us
 
 # Feature Implementation
 
+## Execution
+
+Orchestration. You, the agent running this doctrine, are the orchestrator: hand every `subagent` mission to a subagent with its brief, do `constable` missions inline, and stop at `human` missions until the user answers. Do not do a `subagent` mission's work yourself; check each result against the acceptance criteria before passing it on.
+
 ## Doctrine
 
 | Phase | Mission | Type | Depends On | Input | Output |
 |-------|---------|------|------------|-------|--------|
-| 0 | business-scout | agent | — | Feature request | Business context map |
-| 0 | technical-scout | agent | — | Feature request | Technical context map |
+| 0 | business-scout | subagent | — | Feature request | Business context map |
+| 0 | technical-scout | subagent | — | Feature request | Technical context map |
 | 0 | commit-phase-0 | constable | business-scout, technical-scout | — | — |
-| 1 | crazy-prd | agent | commit-phase-0 | Feature request, business map | Crazy PRD |
-| 1 | prd-draft | agent | commit-phase-0 | Feature request, business map, technical map | PRD Draft |
+| 1 | crazy-prd | subagent | commit-phase-0 | Feature request, business map | Crazy PRD |
+| 1 | prd-draft | subagent | commit-phase-0 | Feature request, business map, technical map | PRD Draft |
 | 1 | prd-review | human | crazy-prd, prd-draft | Crazy PRD + PRD Draft | Annotated PRD Draft |
-| 1 | prd-final | agent | prd-review | Annotated PRD Draft | Final PRD |
+| 1 | prd-final | subagent | prd-review | Annotated PRD Draft | Final PRD |
 | 1 | prd-sign-off | human | prd-final | Final PRD | PRD + pre-architecture notes |
 | 1 | commit-phase-1 | constable | prd-sign-off | — | — |
-| 2 | crazy-tech-spec | agent | commit-phase-1 | PRD, technical map | Crazy Tech Spec |
-| 2 | tech-spec-draft | agent | commit-phase-1 | PRD, technical map | Tech Spec Draft |
+| 2 | crazy-tech-spec | subagent | commit-phase-1 | PRD, technical map | Crazy Tech Spec |
+| 2 | tech-spec-draft | subagent | commit-phase-1 | PRD, technical map | Tech Spec Draft |
 | 2 | tech-spec-review | human | crazy-tech-spec, tech-spec-draft | Both specs | Annotated Tech Spec Draft |
-| 2 | tech-spec-final | agent | tech-spec-review | Annotated Tech Spec Draft + Crazy Tech Spec | Final Tech Spec |
+| 2 | tech-spec-final | subagent | tech-spec-review | Annotated Tech Spec Draft + Crazy Tech Spec | Final Tech Spec |
 | 2 | commit-phase-2 | constable | tech-spec-final | — | — |
-| 3 | ba-stories-draft | agent | commit-phase-2 | PRD, Tech Spec, business map | User story files + index |
-| 3 | ba-stories-final | agent | ba-stories-draft | User story drafts | Finalized user stories + index |
-| 3 | codex-proposal | agent | commit-phase-2 | PRD, Tech Spec, context maps | Codex change proposal |
-| 3 | codex-apply | agent | codex-proposal | Codex change proposal | Updated codex documents |
-| 3 | tech-notes-draft | agent | ba-stories-final, codex-apply | User stories, Tech Spec, updated codex | Stories with draft tech notes |
-| 3 | tech-notes-final | agent | tech-notes-draft | Stories with draft tech notes | Finalized stories with stubs |
+| 3 | ba-stories-draft | subagent | commit-phase-2 | PRD, Tech Spec, business map | User story files + index |
+| 3 | ba-stories-final | subagent | ba-stories-draft | User story drafts | Finalized user stories + index |
+| 3 | codex-proposal | subagent | commit-phase-2 | PRD, Tech Spec, context maps | Codex change proposal |
+| 3 | codex-apply | subagent | codex-proposal | Codex change proposal | Updated codex documents |
+| 3 | tech-notes-draft | subagent | ba-stories-final, codex-apply | User stories, Tech Spec, updated codex | Stories with draft tech notes |
+| 3 | tech-notes-final | subagent | tech-notes-draft | Stories with draft tech notes | Finalized stories with stubs |
 | 3 | commit-phase-3 | constable | tech-notes-final | — | — |
 
 ## Missions
