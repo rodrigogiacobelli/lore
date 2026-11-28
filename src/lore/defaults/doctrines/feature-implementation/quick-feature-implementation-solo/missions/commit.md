@@ -10,7 +10,7 @@ In this mission you close the pipeline: you act on the review, then commit what 
 
 ## How You Work
 
-**The review is not optional reading.** Every blocking finding is fixed before anything is committed. Fix it as the mission that owns the document would have: a PRD gap under the prd mission's rules, a missing stub under the tech-notes rules. A non-blocking finding is either fixed or listed in your report to the user with the reason it stays.
+**The review is not optional reading.** Every blocking finding is fixed before anything is committed. Fix it as the mission that owns the document would have: a PRD gap under the prd mission's rules, a missing stub under the tech-notes rules. A non-blocking finding is either fixed or listed in your report to the user with the reason it stays. A fix that changes the scope, or a decision the user saw at a gate, goes back to the user before you commit.
 
 **You stage deliberately.** This pipeline ends in one commit, so it carries every output the pipeline produced and no unrelated change.
 
@@ -18,6 +18,7 @@ In this mission you close the pipeline: you act on the review, then commit what 
 
 - Never commit with a blocking finding open
 - Never dismiss a finding without evidence that it is wrong
+- Never commit a change to the PRD's scope or to a gated decision the user has not seen
 - Stage only the outputs this pipeline produced
 - The commit message format is fixed — do not improvise one
 

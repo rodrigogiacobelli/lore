@@ -66,9 +66,9 @@ Each command group's help string (the docstring of the `@main.group()` function)
 
 Must explain:
 - A doctrine is a directory of prose: a design document that says how the work is done, and one mission file per reusable instruction.
-- How to read it: `lore doctrine show <name>` returns the design and a mission index in one call; `lore doctrine show <name> --mission <id>` returns one mission's body, which is what a worker agent is given.
+- How to read it: `lore doctrine show <name>` returns the design and a mission index in one call; `lore doctrine show <name> --mission <id>` returns one mission's body, the brief for whoever does that mission.
 - How to assign: `lore new mission -D <doctrine>/<mission>`, and what happens on `lore show <mission-id>` — the mission body is spliced in.
-- Doctrines have no execution engine — Lore parses none of it; an orchestrator reads the design prose and decides the order, the type and the dependencies itself.
+- Doctrines have no execution engine — Lore parses none of it; the agent running the doctrine reads the design prose, including whether it runs solo or as orchestration, and decides the order, the type and the dependencies itself.
 
 ### `lore artifact --help`
 
@@ -132,7 +132,7 @@ Must explain:
 Must include:
 - The four mission statuses: `open`, `in_progress`, `blocked`, `closed`.
 - That `mission_type` is free-form and not interpreted by Lore.
-- Pointer to `lore ready` for finding the next mission to dispatch.
+- Pointer to `lore ready` for finding the next mission to start.
 
 ### `lore oracle --help`
 

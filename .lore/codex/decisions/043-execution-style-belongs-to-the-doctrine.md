@@ -16,6 +16,7 @@ binds:
   - src/lore/defaults/doctrines/**
   - src/lore/defaults/artifacts/lore-design-documents/doctrine-design.md
   - src/lore/defaults/artifacts/lore-design-documents/mission-design.md
+  - src/lore/migrations/v7_to_v8.py
 related:
   - decisions-001-dumb-infrastructure
   - decisions-004-mission-type-dumb-storage
@@ -80,7 +81,9 @@ The `run-doctrine` and `start-quest` skills and the instruction text carry no
 style of their own: they read the design and do what it says. A design with no
 `## Execution` section predates the vocabulary and is read as orchestration,
 its `agent` missions as `subagent`, so a doctrine written before this decision
-runs exactly as it did.
+runs as it did. A mission already stored with `agent` was created under the old
+meaning, so the v7→v8 schema migration rewrites every stored `agent` to
+`subagent`, as v6→v7 rewrote `knight` to `agent`.
 
 Lore ships both styles: every orchestration doctrine says so in its
 `## Execution` section and types its work missions `subagent`, and
@@ -98,9 +101,10 @@ mission type (`decisions-004-mission-type-dumb-storage`,
 `decisions-029-doctrine-is-prose-not-a-graph`). The style, the vocabulary and
 the delegation rules are prose a runner reads.
 
-**Nothing breaks.** Lore never validated `mission_type`, so `subagent` needs no
-migration, and the legacy reading keeps every existing doctrine and quest
-meaning what it meant.
+**Nothing changes meaning.** Lore never validated `mission_type`, so
+`subagent` needs no schema change. The legacy reading keeps every existing
+doctrine meaning what it meant, and the one-statement v7→v8 migration does the
+same for every stored mission.
 
 ## Alternatives Rejected
 

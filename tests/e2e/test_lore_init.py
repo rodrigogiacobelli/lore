@@ -78,7 +78,7 @@ class TestFreshInit:
         finally:
             conn.close()
         assert row is not None
-        assert row[0] == "7"
+        assert row[0] == "8"
 
     def test_output_confirms_creation(self, runner, fresh_dir):
         result = runner.invoke(main, ["init"])
@@ -392,7 +392,7 @@ class TestInitEdgeCases:
         ).fetchone()
         conn.close()
         assert row is not None
-        assert row[0] == "7"
+        assert row[0] == "8"
 
     def test_reinit_output_mentions_skipped_or_already(self, runner, project_dir):
         result = runner.invoke(main, ["init"])

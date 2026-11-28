@@ -17,5 +17,6 @@ user, so stop and ask. A design with no `## Execution` section predates these wo
 
 The design's `## Delegation` section, and a mission body's own, say when you may hand part of your work to a subagent: a
 verbose run whose output would crowd your context, an independent check of what you produced, advice from a more capable
-model on a decision costly to reverse. Judge for yourself whether a rule's condition holds, delegate nothing the doctrine
-does not allow, and act on what the subagent reports: the work and the decision stay yours.
+model on a decision costly to reverse (if your harness offers none, decide yourself and record the trade-off). Judge for
+yourself whether a rule's condition holds, delegate nothing the doctrine does not allow, and act on what the subagent
+reports: the work and the decision stay yours.

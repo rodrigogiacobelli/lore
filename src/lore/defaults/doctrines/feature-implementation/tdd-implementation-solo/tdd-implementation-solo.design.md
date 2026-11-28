@@ -33,7 +33,8 @@ Solo. You, the agent running this doctrine, do every `agent` mission yourself, i
 | When | The subagent | Why | Hands back |
 |------|--------------|-----|------------|
 | A test, lint or type-check run would print more than you need to read — a full suite, verbose fixtures, a long trace | Runs the command and reads the whole output | Keeps your context for the code | Pass or fail; for each failure, the test name, its location and the assertion message. Nothing else |
-| A design choice inside the story is costly to reverse — a public interface, a data shape, a new dependency — and the Tech Notes do not settle it | A subagent on a more capable model than yours, briefed with the story, the options you see and their trade-offs | A second opinion where a wrong call is expensive | A recommendation with its reasoning and the risk in each option. You decide, within the mission's rules |
+| A design choice inside the story is costly to reverse — a public interface, a data shape, a new dependency — and the Tech Notes do not settle it | A subagent on a more capable model than yours, briefed with the story, the options you see and their trade-offs | A second opinion where a wrong call is expensive | A recommendation with its reasoning and the risk in each option. You decide, within the mission's rules. If your harness offers no more capable model, decide yourself and record the trade-off |
+| You fixed a blocking finding from verify | A fresh subagent, given exactly those findings and the fixed files | Confirms the fix without your blind spots | For each finding, fixed or still open, with the evidence |
 | You doubt that a test truly specifies its acceptance criterion rather than the code you have in mind | A fresh subagent that has not seen your reasoning, given the criterion and the test | You cannot judge your own test without your own blind spots | For each criterion, whether the test would catch its absence, and why |
 
 Delegate nothing else. A subagent reports; you write the tests and the code.
@@ -57,3 +58,4 @@ None — the user story and its Tech Notes are the inputs, created upstream by a
 - Instantiated once per user story; for several stories, run it once per story
 - The user story codex ID comes from the request that started the run
 - Commit message format: `US-xxx: {user story title}`
+- When the run is tracked as a quest, a mission you must stop on is blocked with `lore block <mission-id> "<reason>"`

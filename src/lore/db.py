@@ -11,7 +11,7 @@ from lore import validators
 from lore.frontmatter import parse_frontmatter_doc_full
 from lore.ids import generate_id
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 
 
 class DatabaseNotFoundError(Exception):

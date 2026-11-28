@@ -85,7 +85,7 @@ class TestFreshInitSchemaVersion:
         finally:
             conn.close()
         assert row is not None
-        assert row[0] == "7", f"Expected schema_version '7', got '{row[0]}'"
+        assert row[0] == "8", f"Expected schema_version '8', got '{row[0]}'"
 
 
 class TestAutoMigrationOnConnect:
@@ -274,7 +274,7 @@ class TestV5ToV6Migration:
         finally:
             raw.close()
         # The chain does not stop at the migration under test: it runs to the head.
-        assert row[0] == "7"
+        assert row[0] == "8"
 
         _insert_quest_direct(project_dir)
         result = add_board_message(project_dir, "q-ab01", "Hello board")
@@ -360,8 +360,9 @@ class TestV4ToV5Migration:
             conn.close()
 
         types_by_id = {row["id"]: row["mission_type"] for row in rows}
-        # The chain runs on to v7, which rewrites the retired token to 'agent'.
-        assert types_by_id.get("q-ab01/m-aa01") == "agent"
+        # The chain runs on: v7 rewrites the retired token to 'agent', and v8
+        # rewrites that delegated 'agent' to 'subagent'.
+        assert types_by_id.get("q-ab01/m-aa01") == "subagent"
         assert types_by_id.get("q-ab01/m-aa02") == "constable"
         assert types_by_id.get("q-ab01/m-aa03") == "human"
 
@@ -504,7 +505,8 @@ class TestV6ToV7Migration:
         assert "knight" not in columns
         assert row["doctrine_mission"] is None
 
-    def test_the_retired_mission_type_token_becomes_agent(self, project_dir):
+    def test_the_retired_mission_type_token_ends_as_subagent(self, project_dir):
+        """v7 rewrites ``knight`` to ``agent``; v8 rewrites that delegated ``agent`` to ``subagent``."""
         self._build_v6_missions_table(project_dir)
 
         conn = get_connection(project_dir)
@@ -516,7 +518,7 @@ class TestV6ToV7Migration:
             conn.close()
 
         types_by_id = {row["id"]: row["mission_type"] for row in rows}
-        assert types_by_id == {"q-ab01/m-aa01": "agent", "q-ab01/m-aa02": "human"}
+        assert types_by_id == {"q-ab01/m-aa01": "subagent", "q-ab01/m-aa02": "human"}
 
     def test_the_version_and_the_indexes_land(self, project_dir):
         self._build_v6_missions_table(project_dir)
@@ -542,7 +544,7 @@ class TestV6ToV7Migration:
         finally:
             conn.close()
 
-        assert version == "7"
+        assert version == "8"
         assert {"idx_missions_quest_id", "idx_missions_status_priority"} <= indexes
         assert "missions_old" not in tables
 

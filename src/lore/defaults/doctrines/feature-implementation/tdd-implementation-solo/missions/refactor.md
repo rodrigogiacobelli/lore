@@ -50,6 +50,7 @@ Review the story's production and test code against the lists above, one change 
 ## Done Criteria
 
 - Every quality check passes and the full suite is green.
+- The verify mission knows what to review: if the run is tracked as a quest, post the changed files to its board — `lore board add <verify-mission-id> "Changed: <path1> <path2> ..."`.
 - No refactor that broke a test survives.
 - No new features or tests beyond what the story requires.
 

@@ -25,7 +25,7 @@ You are an independent reviewer. One agent wrote every document you are about to
 
 ## Inputs
 
-Your brief — or, in a quest, your mission description — carries the feature request and the IDs you need: the PRD, the Tech Spec, every story, the story index and the codex documents the run changed.
+Your brief carries the feature request and the IDs you need — in a quest, your mission description carries the feature request and your board messages (`lore show <mission-id>`) carry the IDs: the PRD, the Tech Spec, every story, the story index and the codex documents the run changed.
 
 - Read the PRD, including the Pre-Architecture Notes: `lore codex show <prd-id>`
 - Read the Tech Spec, including the user's feedback: `lore codex show <tech-spec-id>`

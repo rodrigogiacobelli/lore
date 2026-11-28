@@ -34,6 +34,10 @@ a subagent with its own brief, and the runner keeps only the chores
 
 The style belongs to this doctrine, not to the project. The same workflow can
 ship twice, once in each style.
+
+A design with no Execution section is read as orchestration, its `agent` rows
+as `subagent`: it predates the `subagent` type. When you edit one, add this
+section and retype those rows `subagent`.
 -->
 
 Solo. You, the agent running this doctrine, do every `agent` mission yourself, in table order, and call a subagent only for a `subagent` mission or where the Delegation section allows. `human` missions stop the run until the user answers.
@@ -45,7 +49,8 @@ Solo. You, the agent running this doctrine, do every `agent` mission yourself, i
 | 0 | mission-id | agent \| subagent \| constable \| human | mission-id or — | what the mission reads | what the mission produces |
 
 <!--
-Phase:       Missions with the same phase number can run in parallel.
+Phase:       Missions with the same phase number can run in parallel. A solo runner still does its own
+             `agent` missions one at a time; only `subagent` missions run alongside.
 Mission:     The mission id — lowercase, hyphenated, and the filename stem of missions/<id>.md.
 Type:        agent     = the agent running the doctrine does it itself (the work missions of a solo doctrine);
              subagent  = handed to a subagent with a brief (the work missions of an orchestration doctrine,
@@ -88,7 +93,8 @@ The three situations a solo doctrine usually needs:
   than the runner's — the runner still decides.
 
 Name no model or vendor: "a more capable model than yours" holds on every
-harness. A mission file may add rows that apply to it alone, in its own
+harness. Say what the runner does when its harness offers no more capable
+model: usually, decide itself and record the trade-off. A mission file may add rows that apply to it alone, in its own
 Delegation section.
 -->
 

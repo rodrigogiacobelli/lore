@@ -24,7 +24,7 @@ You are an independent reviewer. Another agent implemented a user story test-fir
 
 ## Inputs
 
-Your brief — or, in a quest, your mission description — carries the user story codex ID and how to see the story's changes (the changed files, or the command that shows the diff).
+Your brief carries the user story codex ID and how to see the story's changes (the changed files, or the command that shows the diff) — in a quest, your mission description carries the story ID and your board messages (`lore show <mission-id>`) carry the changes.
 
 - Read the story in full: `lore codex show <story-id>`, including the Tech Notes
 - Read every codex document its Standards References name: `lore codex show <id>`

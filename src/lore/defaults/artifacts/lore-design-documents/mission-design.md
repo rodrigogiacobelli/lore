@@ -77,10 +77,16 @@ What the reader does, in order. Show exact commands in fenced blocks. Where a st
 
 ### Done Criteria
 
-The checks run before marking the mission done, written so each one has a yes-or-no answer. Close with the board message it posts, if any, and:
+The checks run before marking the mission done, written so each one has a yes-or-no answer. Close with the board message it posts, if any, and the line that closes the Lore mission. An orchestration mission's subagent always works inside a quest; a solo doctrine's `agent` mission may run without one, so make the line conditional:
 
 ```markdown
 Mark done: `lore done <mission-id>`
+```
+
+and, in a solo doctrine:
+
+```markdown
+If the run is tracked as a quest, mark done: `lore done <mission-id>`
 ```
 
 ### Delegation (optional)
@@ -116,7 +122,7 @@ Before handing the file to `lore doctrine new` or `lore doctrine edit`:
 - [ ] Every input names an id and the command that retrieves it
 - [ ] Every step a reader could get wrong states its quality bar
 - [ ] Any Delegation rule states a condition, what the subagent does and what it hands back, and names no model
-- [ ] Done Criteria are yes-or-no checks, and end with `lore done <mission-id>`
+- [ ] Done Criteria are yes-or-no checks, and end with `lore done <mission-id>` (conditional on a quest in a solo doctrine)
 - [ ] Hands On names the receiving mission, or says the mission is terminal
 - [ ] No file path is offered as the way to reach a doctrine, artifact or codex document
 - [ ] The mission appears in the design document's table and its Missions list

@@ -43,7 +43,8 @@ Solo. You, the agent running this doctrine, do every `agent` mission yourself, i
 | When | The subagent | Why | Hands back |
 |------|--------------|-----|------------|
 | A search, traversal or listing would return far more than you need to read — a large codex, a wide `lore codex list`, a long `lore index build` report | Runs the commands and reads the results | Keeps your context for the decisions | The candidate documents by id, one line each on why they matter; nothing it judged irrelevant |
-| In tech-spec, a decision is costly to reverse — a public interface, a storage format, a new dependency, a cross-module boundary — and the PRD and the user's notes do not settle it | A subagent on a more capable model than yours, briefed with the PRD requirement, the options you see and their trade-offs | A second opinion where a wrong call is expensive | A recommendation with its reasoning and the risk it sees in each option. You make the decision and record it in the Tech Spec |
+| In tech-spec, a decision is costly to reverse — a public interface, a storage format, a new dependency, a cross-module boundary — and the PRD and the user's notes do not settle it | A subagent on a more capable model than yours, briefed with the PRD requirement, the options you see and their trade-offs | A second opinion where a wrong call is expensive | A recommendation with its reasoning and the risk it sees in each option. You make the decision and record it in the Tech Spec. If your harness offers no more capable model, decide yourself and record the trade-off |
+| You fixed a blocking finding from the review | A fresh subagent, given exactly those findings and the fixed documents | Confirms the fix without your blind spots | For each finding, fixed or still open, with the evidence |
 | You doubt that something you wrote serves its input — a story that may not trace to the PRD, a spec decision that may contradict a pre-architecture note | A fresh subagent that has not seen your reasoning, given the two documents and the doubt | You cannot review your own work without your own blind spots | A yes or no with the evidence |
 
 Delegate nothing else. A subagent reports; you decide and you write.
@@ -64,9 +65,12 @@ Delegate nothing else. A subagent reports; you decide and you write.
 | The PRD gate surfaces scope too large for this cycle | Stop, propose a scope reduction to the user | Continue to Phase 2 with unresolved scope |
 | The Tech Spec gate reveals an irreconcilable conflict | Stop before Phase 3, surface it to the user | Proceed with an unresolved spec |
 | The review reports a blocking finding | Fix it in the mission that owns it, under that mission's rules, then ask a fresh subagent to re-check that finding once | Commit with a blocking finding open, or dismiss it without evidence |
+| A fix changes the scope or a decision the user saw at a gate | Show the user the change and wait for their answer | Commit a changed PRD or Tech Spec the user has not seen |
 
 ## Notes
 
 - Solo counterpart of `quick-feature-implementation`: the same phases and outputs, with the board messages replaced by what you carry from one mission to the next, and an independent review before the commit
 - The two human gates still belong to the user; never fill the Pre-Architecture Notes or the Tech Spec feedback yourself
 - Single commit at the end covers all outputs
+- Phase 3's `agent` missions share a phase but you do them one at a time; only `subagent` missions run in parallel
+- When the run is tracked as a quest, a mission you must stop on is blocked with `lore block <mission-id> "<reason>"`

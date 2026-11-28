@@ -74,7 +74,11 @@ Verify before marking done:
 - Every acceptance criterion scenario has a corresponding test stub
 - Every file in the Implementation Approach has at least one stub — including pages and containers that assemble components not individually called out in the acceptance criteria
 
-Hand the review mission every ID it needs: the PRD, the Tech Spec, every story, the index and the codex documents codex-apply changed.
+Hand the review mission every ID it needs: the PRD, the Tech Spec, every story, the index and the codex documents codex-apply changed. If the run is tracked as a quest, post them to its board, since its description was written before these documents existed:
+
+```
+lore board add <review-mission-id> "PRD: <prd-id> | Tech Spec: <tech-spec-id> | Stories: <id1> <id2> ... | Index: <index-id> | Codex changed: <id3> <id4>"
+```
 
 If the run is tracked as a quest, mark done: `lore done <mission-id>`
 

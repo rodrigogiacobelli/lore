@@ -3,7 +3,7 @@ CREATE TABLE lore_meta (
     value TEXT NOT NULL
 );
 
-INSERT INTO lore_meta (key, value) VALUES ('schema_version', '7');
+INSERT INTO lore_meta (key, value) VALUES ('schema_version', '8');
 
 CREATE TABLE quests (
     id          TEXT PRIMARY KEY,
