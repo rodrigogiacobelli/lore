@@ -5,6 +5,6 @@ feature: quests
 ### 7. Ask before starting
 
 Do **not** start yet. Ask: "Quest created with N missions, run solo (or: as orchestration). The first mission(s) ready
-are: [list]. Shall I proceed?" Only start after explicit confirmation, then run it the way the design says, handing part
-of your own work to a subagent only where its `## Delegation` rules allow. If the user asked to trim phases, create
-missions only for the requested phases and adjust dependencies accordingly.
+are: [list]. Shall I proceed?" (If you cannot start a subagent, say so: the user decides who does `subagent` missions.)
+Start only on explicit confirmation, then run it the way the design says, delegating only where its `## Delegation`
+allows. For a trimmed run, create missions only for the requested phases and adjust dependencies accordingly.

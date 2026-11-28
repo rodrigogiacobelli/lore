@@ -55,7 +55,8 @@ Mission:     The mission id — lowercase, hyphenated, and the filename stem of 
 Type:        agent     = the agent running the doctrine does it itself (the work missions of a solo doctrine);
              subagent  = handed to a subagent with a brief (the work missions of an orchestration doctrine,
                          and a solo doctrine's independent reviews);
-             constable = an orchestration chore the runner handles inline (commit, housekeeping);
+             constable = an orchestration chore the orchestrator handles inline (commit, housekeeping);
+                         in a solo doctrine the runner does everything itself, so its commit is `agent`;
              human     = requires user action; never claimed by an agent.
 Depends On:  Mission ID(s) that must complete before this mission starts. Use — if none beyond phase order.
 Input:       What the mission reads to do its work.
@@ -116,12 +117,13 @@ with `lore artifact show <id>`. Leave empty if reusing existing artifacts only.
 ## Escalation
 
 <!--
-Define what the runner can and cannot do when something goes wrong.
-This prevents improvised responses and keeps the run from spiraling.
+Define what the agent running the doctrine can and cannot do when something
+goes wrong, addressed to it as "you" like the rest of the design. This prevents
+improvised responses and keeps the run from spiraling.
 -->
 
-| Scenario | Runner May | Runner May Not |
-|----------|-----------|----------------|
+| Scenario | You May | You May Not |
+|----------|---------|-------------|
 | Describe what went wrong | Actions allowed: block mission, create a scoped investigation mission, escalate to human | Actions forbidden: what would exceed the doctrine's scope or authority |
 
 ## Notes
