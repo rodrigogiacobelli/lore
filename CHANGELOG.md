@@ -8,6 +8,26 @@ See standards-public-api-stability for the public API stability and semver polic
 
 ## [Unreleased]
 
+### Added
+
+#### Solo doctrines: the agent running a doctrine does the work itself
+
+A doctrine now says how it is run. Lore has shipped one way of working: the agent running a doctrine orchestrates, and every mission's work goes to a subagent with a narrow brief. That suits smaller models. A more capable model does better holding the whole job, with subagents as helpers. The choice belongs to the doctrine, not the project, so there is no new `lore init` question: the skills read the doctrine and do what it says.
+
+- **An `## Execution` section in every design document.** It names the style in a sentence the runner acts on. **Solo**: the agent running the doctrine does the work missions itself, in order, and calls a subagent only for a `subagent` mission or where the doctrine allows. **Orchestration**: the runner hands each work mission to a subagent with its brief and keeps the chores and the checks between missions.
+- **A `## Delegation` section for the runner's judgment calls.** Each rule names a condition the runner judges, what the subagent does, why, and what it hands back. The usual rules: a verbose run (a test suite, a build) kept out of the runner's context, an independent check of the runner's own output, and advice from a more capable model on a decision that is costly to reverse. Rules name no model or vendor. A mission file may carry its own `## Delegation` section.
+- **Mission types say who does a mission.** `agent` is done by the agent running the doctrine, `subagent` is handed to a subagent, `constable` is an orchestration chore done inline, `human` is left for the user. Lore still stores `mission_type` without validating it. A design with no `## Execution` section is read as orchestration with `agent` meaning `subagent`, so a doctrine written before this release runs as it did.
+- **Two solo default doctrines.** `quick-feature-implementation-solo` and `tdd-implementation-solo` sit beside their orchestration counterparts under `default/feature-implementation/`. Each adds an independent `subagent` review before the commit and ships Delegation rules for verbose runs, independent checks and advice. Every default doctrine is seeded whatever the project's answers.
+- **`update-doctrine` asks which style a new doctrine is for** and writes the design and mission files to match. The `doctrine-design` template gains the `## Execution` and `## Delegation` sections and the four mission types; `mission-design` covers writing for the runner or for a subagent and the optional per-mission Delegation section.
+
+### Changed
+
+- **Schema v8: stored `agent` missions become `subagent`.** Every mission created before this release with `-T agent` meant a mission handed to a worker, so the v7→v8 migration rewrites the token to `subagent` the first time a project's database is opened. The match is exact; other labels are untouched. A v8 database refuses to open in an older Lore.
+- **The shipped orchestration doctrines type their work missions `subagent`.** `feature-implementation`, `quick-feature-implementation`, `tdd-implementation` and `update-changelog` each open with an `## Execution` section that says so.
+- **`run-doctrine`, `start-quest` and the instruction text follow the doctrine.** `run-doctrine` does `agent` missions itself, briefs a subagent for each `subagent` mission and each delegation, and asks "run solo, or as orchestration" before starting. When the harness cannot start a subagent and the plan has a `subagent` mission, both skills say so in that question and let the user decide who does it. `start-quest` sets `-T` from the design, giving the `agent` missions of a legacy design `-T subagent`. The quest instruction text describes running a quest and working one mission instead of an orchestrator and a worker.
+- **`update-doctrine` may render up to 125 lines** (was 110).
+- **`decisions-043-execution-style-belongs-to-the-doctrine`** records the decision.
+
 ## [0.14.0] - 2026-11-13
 
 ### Changed

@@ -2,6 +2,7 @@
 # stay untracked. Your own skills in this directory are not ignored.
 inquest/
 retrieve-memory/
+run-doctrine/
 start-quest/
 store-memory/
 sync-codex-guide/

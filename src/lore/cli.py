@@ -1704,7 +1704,7 @@ def missions(ctx, quest_id, show_all):
 
     The mission_type field is free-form. Lore does not interpret it.
 
-    Use 'lore ready' to find the next mission to dispatch.
+    Use 'lore ready' to find the next mission to start.
     """
     from lore.api import read_quest, list_missions_grouped
     project_root = ctx.obj["project_root"]
@@ -1869,7 +1869,7 @@ def _reject_mutex(ctx, json_mode: bool, from_file, set_kvs, unset_keys, add_kvs,
 @main.group(cls=_ScopedGroup)
 @click.pass_context
 def doctrine(ctx):
-    """Manage doctrines — a directory of prose for a standard body of work (e.g. a feature or bugfix workflow): a design document that says how the work is done, and one mission file per reusable instruction. 'lore doctrine show <name>' returns the design and an index of its missions in one call; 'lore doctrine show <name> --mission <id>' returns one mission's body, which is what a worker agent is given. Lore parses none of it — an orchestrator reads the design prose and decides the order, the type and the dependencies itself. Doctrines are passive: they do not trigger actions.
+    """Manage doctrines — a directory of prose for a standard body of work (e.g. a feature or bugfix workflow): a design document that says how the work is done, and one mission file per reusable instruction. 'lore doctrine show <name>' returns the design and an index of its missions in one call; 'lore doctrine show <name> --mission <id>' returns one mission's body, the brief for whoever does that mission. Lore parses none of it — the agent running the doctrine reads the design prose, including whether it runs solo or as orchestration, and decides the order, the type and the dependencies itself. Doctrines are passive: they do not trigger actions.
 
     Pass --project <name> or --project all to read the same entities in another project in this tree.
     """

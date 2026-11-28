@@ -13,6 +13,7 @@ binds:
 - src/lore/migrations/v4_to_v5.py
 - src/lore/migrations/v5_to_v6.py
 - src/lore/migrations/v6_to_v7.py
+- src/lore/migrations/v7_to_v8.py
 - src/lore/db.py
 related:
 - ref-lore_db-core
@@ -37,6 +38,7 @@ Lore stores a `schema_version` key in the `lore_meta` table. Every time a connec
 | v4→v5 | Removes the `mission_type` enum: drops `NOT NULL`, the `CHECK` constraint, and the `DEFAULT 'knight'`. |
 | v5→v6 | Adds the `board_messages` table and the `idx_board_entity` index. |
 | v6→v7 | Drops `missions.knight`, adds `missions.doctrine_mission TEXT`, and rewrites `mission_type` `knight` to `agent`. |
+| v7→v8 | Rewrites `mission_type` `agent` to `subagent`. No column changes. |
 
 ### The v6→v7 contract
 
@@ -45,6 +47,10 @@ Lore stores a `schema_version` key in the `lore_meta` table. Every time a connec
 **`doctrine_mission` starts empty on every migrated row.** A stored knight value is a bare file name such as `tech-writer` or `feature-implementation/scout.md`, which is not a valid `<doctrine-id>/<mission-id>` reference and can never resolve. Carrying those across would put every upgraded project into `lore health --scope doctrines` errors on missions its maintainer never touched. The audit trail of which persona a historical mission ran under lives on disk instead: `lore init` names retired and orphaned knight files in its report.
 
 One `UPDATE` rewrites the `mission_type` token `knight` to `agent`. That statement is the only code anywhere that reads the token — `mission_type` is stored and exposed, never interpreted (`decisions-004-mission-type-dumb-storage`).
+
+### The v7→v8 contract
+
+Before v8 every seeded doctrine and skill typed a mission handed to a worker subagent `agent`. From v8 `agent` means a mission the agent running the doctrine does itself, and a delegated mission is `subagent` (`decisions-043-execution-style-belongs-to-the-doctrine`). One `UPDATE` rewrites every stored `agent`, open or closed, to `subagent`, so a mission created before v8 keeps the meaning it was created with, and agrees with the seeded doctrine it points at, which now types the same mission `subagent`. The match is exact: a team's own label such as `Agent` is left alone. Like v6→v7, that statement is the only code that reads the token.
 
 A migration module is a historical record of DDL that ran. `missions.knight` existed, so the migration chain keeps naming it; editing that out would falsify the schema history and break the upgrade path off an older database.
 

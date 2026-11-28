@@ -89,6 +89,15 @@ lore list missions # open missions
 
 Missions can depend on each other. `lore ready` only surfaces unblocked work — agents never pick up a task before its dependencies are done.
 
+### Solo or orchestration
+
+Every doctrine says how it is run, in its design's `## Execution` section:
+
+- **Solo** — for capable models. The agent running the doctrine does each mission itself, in order, and calls a subagent only where the doctrine's `## Delegation` rules allow: a verbose test run kept out of its context, an independent review of its own work, advice from a more capable model on a costly decision.
+- **Orchestration** — for smaller models. The agent running the doctrine hands each mission to a subagent with a narrow brief and checks the results.
+
+Mission types say who does what: `agent` (the runner itself), `subagent`, `constable` (an orchestration chore done inline) and `human`. Lore ships both styles — `quick-feature-implementation` and `tdd-implementation` each come with a `-solo` counterpart — and the `update-doctrine` skill asks which style a new doctrine is for.
+
 ---
 
 ## Project Memory — Codex Commands
@@ -116,7 +125,7 @@ New agents orient using the Codex before doing anything else. This is how consis
 |---|---|
 | **Quest** | A body of work — a feature, bug fix, refactor, or spike |
 | **Mission** | One task inside a Quest. The unit an agent picks up and closes. |
-| **Doctrine** | A workflow template — a directory of prose: a design document describing the missions and their ordering, plus one mission file telling a worker *how* to do its part |
+| **Doctrine** | A workflow template — a directory of prose: a design document describing how it runs (solo or orchestration), the missions and their ordering, plus one mission file saying *how* to do each part |
 | **Artifact** | A reusable document template agents scaffold new files from |
 | **Watcher** | A YAML definition for an agent that monitors and reacts to project state |
 | **Codex** | The project knowledge graph — decisions, concepts, standards |

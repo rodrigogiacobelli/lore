@@ -5,4 +5,5 @@ requires: [route=cli]
 commands: [doctrine show]
 glue: tight
 ---
-- the doctrine mission body, from `lore doctrine show <doctrine-id> --mission <mission-id>`, passed on whole;
+- for a `subagent` mission, its body from `lore doctrine show <doctrine-id> --mission <mission-id>`, passed on whole; for a
+  delegation, the task and what to hand back;

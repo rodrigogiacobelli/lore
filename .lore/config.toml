@@ -10,10 +10,23 @@
 #       all    - keep every report
 #   init-agents                     : list of "agents-md" | "claude" | "cursor" | "gemini" | "none" | "qwen", default []
 #       which coding agents `lore init` installs skills and instructions for
-#   init-access-mode                : "cli" | "native", default "native"
-#       whether skills tell agents to use the Lore CLI or their own file tools
-#   init-skill-families             : list of "machinery" | "memory" | "workflow", default ["memory", "machinery", "workflow"]
-#       which seeded skill families `lore init` installs
+#   init-route                      : "harness" | "cli", default "cli"
+#       how agents create, read, update and delete Lore's files (doctrines,
+#       artifacts and every optional feature that is on)
+#       harness - agents use their own file tools
+#       cli     - agents use `lore` commands
+#   init-memory                     : bool, default true
+#       use project memory: the codex, rites and glossary
+#   init-memory-search              : bool, default true
+#       teach `lore codex|rite|glossary search`; needs memory
+#   init-memory-index               : bool, default true
+#       teach `lore index`; needs memory
+#   init-memory-graph               : bool, default true
+#       teach `lore codex map`, `lore codex chaos` and `lore impacts`; needs memory
+#   init-quests                     : bool, default true
+#       use quests and missions through the Lore CLI
+#   init-watchers                   : bool, default true
+#       use watchers
 #   init-skills-gitignore           : "lore-only" | "none" | "all", default "lore-only"
 #       how the installed skills are tracked in git
 #   project-name                    : str, default ""
@@ -21,9 +34,18 @@
 #   default-project-scope           : "self" | "all", default "self"
 #       self - a bare read command covers this project and what it inherits
 #       all  - it also covers every Lore project beneath this one
+#
+# Retired keys (read once to migrate, then ignored): init-access-mode, init-skill-families, init-memory-read, init-memory-write, init-doctrines-read, init-doctrines-write, init-artifacts-read, init-artifacts-write, init-watchers-read, init-watchers-write, init-memory-validate, init-doctrines-validate, init-artifacts-validate, init-watchers-validate
 show-glossary-on-codex-commands = true
 health-report-retention = "none"
 init-agents = ["claude"]
 init-access-mode = "native"
 init-skill-families = ["machinery", "memory", "workflow"]
 init-skills-gitignore = "lore-only"
+init-route = "harness"
+init-memory = true
+init-memory-search = true
+init-memory-index = true
+init-memory-graph = true
+init-quests = true
+init-watchers = true

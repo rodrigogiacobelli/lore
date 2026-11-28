@@ -112,7 +112,7 @@ sizes:
   instruction_block_max_lines: 100       # marked block, markers included
   instruction_file_max_lines: 100        # a Lore-only file (fresh project) incl. everything
   skill_max_lines: 100
-  skill_exceptions: {store-memory: 150, update-index: 120, sync-codex-guide: 110, update-doctrine: 110}
+  skill_exceptions: {store-memory: 150, update-index: 120, sync-codex-guide: 110, update-doctrine: 125}
 references:
   allowed: {store-memory: [references/codex-doc.md, references/rite.md, references/source.md]}
   rule: "any references/ directory in a skill not listed under allowed is a FAIL; a SKILL.md link to a references file that does not exist is a FAIL"

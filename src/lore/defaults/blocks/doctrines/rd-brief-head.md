@@ -2,6 +2,6 @@
 id: rd-brief-head
 feature: doctrines
 ---
-### 4. Brief each worker
+### 4. Brief each subagent
 
-A worker knows nothing about this run, so give each `agent` mission a self-contained brief:
+A subagent knows nothing about this run, so give each `subagent` mission, and each delegation, a self-contained brief:

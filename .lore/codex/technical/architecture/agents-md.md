@@ -121,10 +121,10 @@ The text is a lightweight entry point, not a copy of the CLI. It carries one sec
 | CLI help | Some CLI is taught | A pointer to `lore --help`. |
 | Project memory | Memory is on | The codex, rites and glossary; the route in the project's words; the validate line, and the search, index and graph lines for each opt-in that is on. |
 | Doctrines, Artifacts, Watchers | The feature is on | What the entity is, how to read it, how to write it, and the validate line. With Quests off, Doctrines also point at `/run-doctrine`, the core skill that runs a doctrine. |
-| Quests and missions | Quests is on | The orchestrator dispatch loop, the worker loop, board messages and dependencies. How `/start-quest` creates a quest from a doctrine. |
+| Quests and missions | Quests is on | The loop for running a quest, the loop for working one mission, board messages and dependencies. How `/start-quest` creates a quest from a doctrine. |
 | Skills | At least one skill is installed | The generated table. |
 
-The orchestrator loop reads `lore ready`, dispatches by mission type (`agent` claimed and handed to a worker, `constable` claimed and handled inline, `human` left for the human), and passes the mission ID to the worker. The worker loop reads `lore show <mission-id>`, executes, closes with `lore done` and reports a blocker with `lore block`. Workers do not create quests or missions and do not claim work. `decisions-006-id-references` holds which entity types are reached by ID through the CLI and which are read by path.
+The loop for running a quest reads `lore ready` and acts by mission type: `agent` and `constable` are claimed and done by the agent running the quest, `subagent` is claimed and its mission ID handed to a subagent, `human` is left for the human. The loop for working one mission reads `lore show <mission-id>`, executes, closes with `lore done` and reports a blocker with `lore block`. A subagent handed a mission does not create quests or missions and does not claim work. `decisions-006-id-references` holds which entity types are reached by ID through the CLI and which are read by path.
 
 ## The Marker Mechanism
 

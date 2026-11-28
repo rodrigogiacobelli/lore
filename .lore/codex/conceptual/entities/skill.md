@@ -42,7 +42,7 @@ A skill is not a Lore-managed entity in the sense the other seven are. It has no
 | `update-doctrine` | Doctrines write is not `off` | Authors or edits a doctrine. |
 | `update-artifact` | Artifacts write is not `off` | Authors or edits an artifact template. |
 | `update-watcher` | Watchers write is not `off` | Authors or edits a watcher. |
-| `run-doctrine` | Always (Doctrines are core) | Teaches how a doctrine runs: reads the design, plans the missions from its table, asks before dispatching, briefs a worker for each `agent` mission and drives the run itself, with no quest or mission command. |
+| `run-doctrine` | Always (Doctrines are core) | Teaches how a doctrine runs: reads the design and its `## Execution` and `## Delegation` sections, plans the missions from its table, asks before starting, does each `agent` mission itself, briefs a subagent for each `subagent` mission and drives the run, with no quest or mission command. |
 | `start-quest` | Quests is on | Reads a doctrine and creates a quest and its missions from it. |
 | `inquest` | Quests is on | Audits finished work and traces a missed requirement to the link that dropped it. |
 

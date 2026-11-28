@@ -977,10 +977,11 @@ def test_adopting_a_tree_lists_every_project(nested_tree):
 def test_nested_projects_added_no_migration_of_their_own(nested_tree):
     # nested-projects-spec — SC-9 / N-10: no state crosses a boundary, so
     # nested projects needed no schema change. The version has moved on since,
-    # for the doctrine-mission column rename, which is unrelated to this rule.
+    # for the doctrine-mission column rename and the subagent token, both unrelated
+    # to this rule.
     from lore.db import SCHEMA_VERSION
 
-    assert SCHEMA_VERSION == 7
+    assert SCHEMA_VERSION == 8
 
 
 # ---------------------------------------------------------------------------

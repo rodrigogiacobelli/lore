@@ -2,31 +2,35 @@
 id: conceptual-workflows-mission-type
 title: Mission Type Field
 summary: 'What the system does when a mission type is set, displayed, and updated
-  — free-form string schema, the three tokens the orchestrator dispatches on (agent,
-  constable, human), null display guards across all four output sites, CLI acceptance,
-  and oracle rendering.
+  — free-form string schema, the four tokens the agent running a doctrine acts on
+  (agent, subagent, constable, human) and the legacy reading of agent, null display
+  guards across all four output sites, CLI acceptance, and oracle rendering.
 
   '
 related:
 - conceptual-entities-mission
 - decisions-004-mission-type-dumb-storage
+- decisions-043-execution-style-belongs-to-the-doctrine
 ---
 
 # Mission Type Field
 
 The `mission_type` field is a free-form string on the `missions` table. Lore does not interpret, validate, or constrain its value. It is an opaque label that orchestrators and agents can use to signal the kind of work a mission requires.
 
-## The Tokens an Orchestrator Dispatches On
+## The Tokens the Runner Acts On
 
-Lore ships three tokens, and every seeded doctrine and skill uses them:
+Lore ships four tokens, and every seeded doctrine and skill uses them. Each says who does the mission:
 
-| Token | What the orchestrator does |
-|-------|---------------------------|
-| `agent` | Claims the mission and hands it to a worker agent |
+| Token | What the agent running the doctrine does |
+|-------|-------------------------------------------|
+| `agent` | Claims the mission and does it itself — the work missions of a solo doctrine |
+| `subagent` | Claims the mission and hands it to a subagent — the work missions of an orchestration doctrine, and a solo doctrine's independent reviews |
 | `constable` | Claims the mission and handles it inline — a commit, housekeeping |
 | `human` | Leaves the mission for the human; never claims it |
 
-The set is a convention the orchestrator applies, not a rule Lore enforces. There is no enum, no `CHECK` constraint and no `click.Choice` on `-T` (lore codex show decisions-004-mission-type-dumb-storage), so a project is free to use its own labels.
+A design document with no `## Execution` section predates `subagent`: its `agent` missions are read as `subagent`, so a doctrine and its quests keep the meaning they were written with (lore codex show decisions-043-execution-style-belongs-to-the-doctrine).
+
+The set is a convention the runner applies, not a rule Lore enforces. There is no enum, no `CHECK` constraint and no `click.Choice` on `-T` (lore codex show decisions-004-mission-type-dumb-storage), so a project is free to use its own labels.
 
 ## Schema
 

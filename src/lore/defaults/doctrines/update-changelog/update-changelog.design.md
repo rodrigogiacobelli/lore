@@ -6,11 +6,15 @@ summary: Single-mission doctrine to update CHANGELOG.md after a merge to develop
 
 # Update Changelog
 
+## Execution
+
+Orchestration. You, the agent running this doctrine, are the orchestrator: hand every `subagent` mission to a subagent with its brief, do `constable` missions inline, and stop at `human` missions until the user answers. Do not do a `subagent` mission's work yourself; check each result against the acceptance criteria before passing it on.
+
 ## Doctrine
 
 | Phase | Mission | Type | Depends On | Input | Output |
 |-------|---------|------|------------|-------|--------|
-| 0 | update-changelog-entry | agent | — | CHANGELOG.md, git log, pyproject.toml | Updated CHANGELOG.md |
+| 0 | update-changelog-entry | subagent | — | CHANGELOG.md, git log, pyproject.toml | Updated CHANGELOG.md |
 
 ## Missions
 
