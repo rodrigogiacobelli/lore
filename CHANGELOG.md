@@ -8,6 +8,8 @@ See standards-public-api-stability for the public API stability and semver polic
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-28
+
 ### Added
 
 #### Solo doctrines: the agent running a doctrine does the work itself
